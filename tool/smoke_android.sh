@@ -10,7 +10,10 @@
 # Screenshots of every step go to smoke/.
 # Exit 1: our app crashed / ANR / layout errors / stopped running.
 # Exit 2: the emulator was lost (adb offline / not found) - an infrastructure
-# failure; the workflow retries once on a fresh emulator.
+# failure; the workflow retries once on a fresh emulator. Only exit 2 (or a
+# run that wrote no result) is retried: app failures (exit 1, result
+# "app: ...") fail the job at once and are never hidden by a passing retry.
+#   SMOKE_THROTTLE=300  ms between monkey events (default 300).
 set -u
 NAME="${1:-device}"
 mkdir -p smoke
@@ -148,10 +151,30 @@ else
 fi
 
 # 5) ~500 rastgele dokunuş/kaydırma (sabit tohum = tekrarlanabilir).
+# Ekran klavyesi kapatılır: monkey merkezin arama kutusuna dokundukça klavye
+# açılıp kapanıyor, swiftshader'lı pixel_7/pixel_tablet emülatörü düşüyordu.
+# Klavye (IME) testin konusu değil; metin girişi widget testlerinde denenir.
+T 20 adb shell settings put secure show_ime_with_hard_keyboard 0 > /dev/null 2>&1 || true
+for ime in $(T 20 adb shell ime list -s 2>/dev/null | tr -d '\r'); do
+  T 20 adb shell ime disable "$ime" > /dev/null 2>&1 || true
+done
+for p in com.google.android.inputmethod.latin com.android.inputmethod.latin; do
+  T 20 adb shell pm disable-user --user 0 "$p" > /dev/null 2>&1 || true
+done
+# 5 parti x 100 olay, olaylar arası ${SMOKE_THROTTLE:-300} ms (emülatör nefes
+# alsın); her partiden sonra emülatör denetlenir (kayıp = altyapı, çıkış 2).
 # Monkey başka süreçlerin çökmesinde durmasın; yalnızca bu uygulamanın
-# çökmesi/ANR'si aşağıda ayrıca denetlenir.
-T 300 adb shell monkey -p "$PKG" --ignore-crashes --ignore-timeouts --ignore-security-exceptions --pct-touch 75 --pct-motion 20 --pct-nav 0 --pct-majornav 5 --pct-syskeys 0 \
-  --throttle 120 -s 42 500 > "smoke/$NAME-monkey.txt" 2>&1 || hang "monkey"
+# çökmesi/ANR'si aşağıda ayrıca denetlenir. Klavye açma/kapama (flip),
+# sistem tuşları ve uygulama değiştirme olayı yok.
+: > "smoke/$NAME-monkey.txt"
+for b in 1 2 3 4 5; do
+  echo "== monkey parti $b/5" >> "smoke/$NAME-monkey.txt"
+  T 240 adb shell monkey -p "$PKG" --ignore-crashes --ignore-timeouts --ignore-security-exceptions \
+    --pct-touch 70 --pct-motion 25 --pct-nav 0 --pct-majornav 5 --pct-syskeys 0 --pct-appswitch 0 --pct-flip 0 --pct-anyevent 0 \
+    --throttle "${SMOKE_THROTTLE:-300}" -s $((41 + b)) 100 >> "smoke/$NAME-monkey.txt" 2>&1 || hang "monkey (parti $b)"
+  device_ok || infra "monkey (parti $b)"
+  sleep 2
+done
 sleep 3
 shot after-monkey
 [ "$RTL" = 1 ] && T 30 adb shell cmd locale set-app-locales "$PKG" --user 0 --locales tr-TR > /dev/null 2>&1
