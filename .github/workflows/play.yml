@@ -140,6 +140,10 @@ jobs:
         run: |
           flutter create --platforms=android,ios,web --org com.gamestudio100 --project-name merkez_zihin_antrenmani .
           python tool/patch_platforms.py
+          # Sosyal özellikler: davet bağlantıları ve yerel ağ izni (studio-core tool/social_platforms.py; eski çekirdekte yoksa atlanır)
+          [ -f .dart_tool/package_config.json ] || flutter pub get
+          SC=$(python3 -c "import json,os;from urllib.parse import urlparse,unquote;c=json.load(open('.dart_tool/package_config.json'));u=[p['rootUri'] for p in c['packages'] if p['name']=='studio_core'];u=u[0] if u else '';p=unquote(urlparse(u).path) if u.startswith('file:') else (os.path.normpath(os.path.join('.dart_tool',u)) if u else '');print(p)")
+          if [ -n "$SC" ] && [ -f "$SC/tool/social_platforms.py" ]; then FIREBASE_PROJECT_ID="${{ secrets.FIREBASE_PROJECT_ID }}" FIREBASE_IOS_APP_ID="${{ secrets.FIREBASE_IOS_APP_ID }}" python3 "$SC/tool/social_platforms.py" .; fi
           grep -q 'applicationId = "com.gamestudio100.merkez_zihin_antrenmani"' android/app/build.gradle.kts \
             || { echo "::error::applicationId beklenen com.gamestudio100.merkez_zihin_antrenmani değil"; grep -n applicationId android/app/build.gradle.kts; exit 1; }
           if [ "$SIGNED" = 1 ]; then grep -q gs100Release android/app/build.gradle.kts || { echo "::error::Yayın imzası Gradle'a eklenmedi"; exit 1; }; fi
