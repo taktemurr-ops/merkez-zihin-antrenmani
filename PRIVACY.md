@@ -90,6 +90,24 @@ _Son güncelleme / Last updated: 2026-11-29_
 - **Your rights:** In Settings > Account and cloud save you can download your data as JSON and delete your cloud save and account.
 - This data is not used for ads or measurement. None of these features exist in kids games.
 
+## Oyun özellikleri / Game features
+
+### Türkçe
+- **Oyun ayarları, ev kuralları, erişilebilirlik, sezon yolu, seri koruma, tekrar/analiz:** Yalnız cihazda, oyun kaydının içinde tutulur. Hamle analizi cihazda yapılır; hiçbir hamle ya da analiz sunucuya gönderilmez.
+- **Anı paylaşımı:** Son 10 saniyenin küçük görüntüsü yalnız bellekte tutulur, yalnızca oyun alanını içerir; siz "Paylaş"a basmadıkça hiçbir yere yazılmaz ya da gönderilmez. Çocuk oyunlarında paylaşım ebeveyn kapısının arkasındadır.
+- **Canlı etkinlikler:** Uygulama etkinlik takvimini okur; bu istekte sizinle ilgili bir veri gönderilmez.
+- **Ortak profil:** Bütün oyunlarda toplam XP/seviye cihazda tutulur; bulut hesabı bağlarsanız yalnız sayılar (merkez başına XP, el ve galibiyet sayısı) hesabınızla eşitlenir.
+- **Paylaşım kodları (bulmaca editörü):** Kod yalnız bulmacayı içerir, kişisel veri içermez.
+- **Telefon kumanda** (televizyonda isteğe bağlı): telefon ve televizyon aynı Wi-Fi'de doğrudan bağlanır; yalnız yön/tamam/geri tuşları iletilir, hiçbir veri internete gönderilmez ve saklanmaz.
+
+### English
+- **Game settings, house rules, accessibility, season pass, streak shield, replay/analysis:** Stored only on the device inside the game save. Move analysis runs on the device; no moves or analysis are sent to a server.
+- **Moment sharing:** A small capture of the last 10 seconds is kept in memory only and contains only the game area; it is never written or sent anywhere unless you tap "Share". In kids' games sharing sits behind the parental gate.
+- **Live events:** The app reads the event calendar; no data about you is sent with this request.
+- **Shared profile:** Total XP/level across games is kept on the device; if you link a cloud account, only numbers (XP per hub, rounds and wins) sync with your account.
+- **Share codes (puzzle editor):** A code contains only the puzzle, no personal data.
+- **Phone as remote** (optional, on TV): the phone and the TV connect directly on the same Wi-Fi; only direction/OK/back key presses are sent, nothing goes to the internet and nothing is stored.
+
 ## Diğer Android mağazaları / Other Android stores
 
 Galaxy Store, Amazon Appstore ve ONE store sürümlerinde uygulama içi satın almalar o mağazanın kendi ödeme sistemiyle (Samsung In-App Purchase, Amazon In-App Purchasing, ONE store IAP) yapılır; ödeme bilgileriniz bize ulaşmaz. Amazon sürümünde reklam yoktur. Xiaomi, OPPO, vivo ve HONOR sürümlerinde uygulama içi satın alma yoktur; reklamlar Google AdMob ile gösterilir (Google Play sürümüyle aynı kurallar).
