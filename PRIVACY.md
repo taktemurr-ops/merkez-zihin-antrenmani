@@ -1,6 +1,6 @@
 # Gizlilik Politikası · Privacy Policy — Zihin Antrenmanı / Brain Training
 
-_Son güncelleme / Last updated: 2026-11-26_
+_Son güncelleme / Last updated: 2026-11-29_
 
 ## Türkçe
 - Oyunlar internet olmadan tamamen oynanabilir. İlerlemeniz yalnızca **cihazınızda** saklanır (isteğe bağlı çevrimiçi bulut kaydını kullanmadıkça).
@@ -36,7 +36,37 @@ _Son güncelleme / Last updated: 2026-11-26_
 - **Usage measurement:** Google Firebase Analytics is enabled only if you choose "Accept" on first launch and can be turned off in Settings → Privacy; no advertising ID is collected.
 - **Online tables (optional, multiplayer games only):** If you use them, an anonymous Google Firebase account (random ID) is created. Stored: nickname (assigned automatically, changeable), avatar, friend code and friends list, game rating/league, leaderboard scores, match moves, table messages, gifts, players you blocked and reports. Nickname, avatar, rating and scores are visible to other players. Free-text chat is available only if you mark yourself as 16+ in your profile; otherwise only preset messages can be used. Optional cloud save and a phone-transfer code (valid for 7 days) carry your progress. Online profile → "Delete account" deletes this data.
 
-İletişim / Contact: (yayıncı e-posta adresi / publisher e-mail)
+İletişim / Contact: uygulama içi Geri bildirim formu (Ayarlar › Geri bildirim gönder) / in-app Feedback form (Settings › Send feedback)
+
+## Geri bildirim formu / Feedback form
+
+### Türkçe
+- Ayarlar › Geri bildirim gönder (ve oyun sonundaki "Sorunu bildir") ile gönderilen: tür (hata / öneri / şikâyet), başlık, açıklama; isteğe bağlı e-posta adresin (yalnızca sana yanıt verebilmek için); isteğe bağlı ekran görüntüsü; onay kutusu açıksa uygulama sürümü, platform, mağaza, ekran boyutu ve dil ayarı (gönderilecek bilgi formda gösterilir).
+- Mesaj rastgele bir anonim Firebase kimliğiyle Google Firebase'e (Cloud Firestore) yazılır ve geliştiriciye e-postayla iletilir; e-posta verdiysen yanıt bu adrese gelir. Ekran görüntüsü iletildikten sonra sunucudan silinir; kayıt en geç 90 gün sonra silinir. Çevrimdışıyken mesaj cihazda bekler. Forma şifre ya da kart numarası yazma.
+
+### English
+- Sent via Settings › Send feedback (and "Report a problem" on the result screen): type (bug / suggestion / complaint), title, description; optionally your e-mail address (only so we can reply); optionally a screenshot; if the checkbox is on, app version, platform, store, screen size and language setting (the form shows exactly what is sent).
+- The message is written to Google Firebase (Cloud Firestore) under a random anonymous Firebase ID and forwarded to the developer by e-mail; if you gave an e-mail address, the reply goes to it. The screenshot is deleted from the server once forwarded; the record is deleted after at most 90 days. While offline the message waits on the device. Do not enter passwords or card numbers.
+
+## Sunucu denetimi ve satın alma doğrulama / Server checks and purchase verification
+
+### Türkçe
+- Çevrimiçi skorlar, Günün Bulmacası sonuçları, maç sonuçları, lig puanı ve hediyeler Google Cloud Functions üzerinde denetlenir ve yalnızca sunucu tarafından kaydedilir. Bunun için gönderilen değerler ve maçın hamle kaydı işlenir; hile şüphesi taşıyan gönderimler (anonim kimlik, değer, zaman) incelenmek üzere en çok 30 gün saklanır. Uygulamanın değiştirilmemiş olduğu Firebase App Check ile (Google Play Integrity / Apple App Attest) doğrulanır; bu bir cihaz bütünlük jetonudur, kişisel veri içermez.
+- Satın alma doğrulaması: makbuz (satın alma jetonu ya da işlem kimliği, ürün, uygulama paket adı; Amazon Appstore'da Amazon kullanıcı kimliği) ilgili mağazanın (Google Play, App Store, AppGallery, Galaxy Store, Amazon Appstore) sunucusuna sorulur ve anonim bir hesap kimliğiyle saklanır. İade ya da geri ödeme olursa o satın almanın sağladığı hak geri alınır. Ödeme bilgileri bize ulaşmaz.
+
+### English
+- Online scores, Daily Puzzle results, match results, league rating and gifts are checked on Google Cloud Functions and stored only by the server. This processes the submitted values and the match move log; submissions that look like cheating (anonymous ID, value, time) are kept for review for at most 30 days. Firebase App Check (Google Play Integrity / Apple App Attest) verifies that the app is unmodified; this is a device integrity token and contains no personal data.
+- Purchase verification: the receipt (purchase token or transaction ID, product, app package name; on Amazon Appstore the Amazon user ID) is checked with the store's server (Google Play, App Store, AppGallery, Galaxy Store, Amazon Appstore) and stored under an anonymous account ID. If a purchase is refunded or charged back, what it unlocked is taken back. We never receive payment details.
+
+## Yalnız bu cihazda modu ve şifreli taşıma / Device only mode and encrypted transfer
+
+### Türkçe
+- **Yalnız bu cihazda modu:** Ayarlar'daki bu anahtar açıkken çevrimiçi özellikler (çevrimiçi oyun, bulut kaydı, telefon değişimi, skor tabloları, aile paylaşımı), sunucu skor denetimi, kullanım ölçümü ve çökme raporları kapanır; bu özellikler için cihazdan veri gönderilmez. Bu sırada yazdığınız geri bildirim cihazda bekler ve ancak modu kapatınca gönderilir. Satın alma yaptığınızda makbuz doğrulaması yine yapılır. Reklamlar bu moddan etkilenmez; reklam tercihleriniz Ayarlar › Reklam ayarları'ndan yönetilir.
+- **Şifreli telefon değişimi:** Telefon değişimi kodu oluştururken bir parola belirlerseniz ilerlemeniz gönderilmeden önce bu cihazda o parolayla şifrelenir (PBKDF2-HMAC-SHA256 ile türetilen anahtar, AES-256-GCM). Sunucuda yalnızca okunamayan şifreli veri durur; parolayı biz göremeyiz, unutursanız veri açılamaz. Parolayı boş bırakırsanız veri şifresiz kayıt olarak (aktarımda TLS ile) gönderilir. Parola hiçbir yere kaydedilmez.
+
+### English
+- **Device only mode:** While this switch in Settings is on, online features (online play, cloud save, phone transfer, leaderboards, family sharing), server score checks, usage measurement and crash reports are turned off, and no data is sent from the device for them. Feedback you write meanwhile waits on the device and is sent only after you turn the mode off. If you make a purchase, the receipt is still verified. Ads are not affected by this mode; manage ad choices in Settings › Ad settings.
+- **Encrypted phone transfer:** If you set a password when creating a phone-transfer code, your progress is encrypted on this device with that password before it is sent (key derived with PBKDF2-HMAC-SHA256, AES-256-GCM). The server only holds unreadable encrypted data; we cannot see the password, and if you forget it the data cannot be opened. If you leave the password empty, the data is sent unencrypted (over TLS in transit). The password is not stored anywhere.
 
 ## Diğer Android mağazaları / Other Android stores
 
