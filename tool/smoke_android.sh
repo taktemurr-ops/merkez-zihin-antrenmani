@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Device smoke test on a running Android emulator (device-smoke.yml and
 # device-matrix.yml). Usage: smoke_android.sh NAME
-#   SMOKE_WM=720x1280@320  optional screen override (wm size/density) to
+#   SMOKE_WM=720x1280@320  optional (device-matrix only; emulator 37.3.10 may SIGSEGV) screen override (wm size/density) to
 #                          emulate a smaller phone on any profile.
 #   SMOKE_APK / SMOKE_ITEST_APK  release APK / on-device test APK (app hubs).
 # Steps: install, launch, rotate, background/foreground, per-app RTL language
@@ -39,6 +39,11 @@ infra() {
   echo "--- emülatör süreci ---"; pgrep -af "qemu-system|emulator" | cut -c1-220 || echo "emülatör süreci yok"
   echo "--- dmesg (segfault/trap/kvm) ---"
   sudo -n dmesg -T 2>/dev/null | grep -iE "segfault|trap|general protection|killed|oom|qemu|kvm" | tail -20 || true
+  # Emülatör süreci çöktüyse (ör. qemu SIGSEGV) systemd-coredump kaydı ve yığın izi.
+  echo "--- journal (oomd/kill/coredump) ---"
+  sudo -n journalctl --no-pager --since "-15min" 2>/dev/null | grep -iE "oomd|oom|qemu|coredump|segv|abrt" | tail -20 || true
+  sudo -n coredumpctl --no-pager info -1 2>/dev/null | grep -E "PID|Signal|Executable|Stack trace|#[0-9]" | head -30 || true
+  cat /proc/pressure/memory /proc/pressure/cpu 2>/dev/null || true
   echo "--- emülatör çökme dökümleri ---"
   find /tmp/android-runner "$HOME/.android" -maxdepth 4 \( -name "*.dmp" -o -name "*crash*" -o -name "*.log" \) -mmin -60 2>/dev/null | head -20 || true
   echo "infra" > "smoke/$NAME-result.txt"
