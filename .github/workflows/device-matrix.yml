@@ -113,7 +113,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
-          cores: 4
+          cores: 3
           ram-size: 4096M
           heap-size: 576M
           disk-size: 6G
@@ -136,6 +136,7 @@ jobs:
           echo "retry=1" >> "$GITHUB_OUTPUT"
       # Altyapı kaynaklı (adb offline / emülatör çöktü) aksaklıklara karşı
       # temiz bir emülatörde bir kez daha; gerçek çökme iki denemede de düşer.
+      # smoke-fix-2911b: 3 çekirdek; yeniden deneme ilk denemeyle aynı emülatör bayraklarıyla.
       - name: Retry on a fresh emulator (${{ matrix.name }})
         if: steps.cls.outputs.retry == '1'
         timeout-minutes: 30
@@ -147,12 +148,12 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
-          cores: 4
+          cores: 3
           ram-size: 4096M
           heap-size: 576M
           disk-size: 6G
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.name }}-retry
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

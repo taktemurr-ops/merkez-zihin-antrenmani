@@ -33,6 +33,14 @@ infra() {
   echo "--- nabız ---"; tail -15 "smoke/$NAME-heartbeat.txt" 2>/dev/null || true
   echo "--- ana makine belleği / OOM ---"; free -m || true
   sudo -n dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom-kill" | tail -5 || true
+  # Kök neden için: emülatör süreci yaşıyor mu, çekirdek günlüğünde
+  # segfault/trap var mı, emülatörün çökme dökümleri (crashpad) ve ana makine yükü.
+  echo "--- ana makine yükü ---"; uptime || true
+  echo "--- emülatör süreci ---"; pgrep -af "qemu-system|emulator" | cut -c1-220 || echo "emülatör süreci yok"
+  echo "--- dmesg (segfault/trap/kvm) ---"
+  sudo -n dmesg -T 2>/dev/null | grep -iE "segfault|trap|general protection|killed|oom|qemu|kvm" | tail -20 || true
+  echo "--- emülatör çökme dökümleri ---"
+  find /tmp/android-runner "$HOME/.android" -maxdepth 4 \( -name "*.dmp" -o -name "*crash*" -o -name "*.log" \) -mmin -60 2>/dev/null | head -20 || true
   echo "infra" > "smoke/$NAME-result.txt"
   exit 2
 }
@@ -102,7 +110,7 @@ T 30 adb logcat -c || true
 adb logcat -v time '*:I' > "smoke/$NAME-live-logcat.txt" 2>&1 &
 LOGCAT_PID=$!
 ( while true; do
-    echo "$(date +%T) $(T 8 adb shell 'cat /proc/loadavg; grep -E "MemAvailable" /proc/meminfo' 2>&1 | tr '\n' ' ')"
+    echo "$(date +%T) host:$(cut -d' ' -f1-3 /proc/loadavg) guest: $(T 8 adb shell 'cat /proc/loadavg; grep -E "MemAvailable" /proc/meminfo' 2>&1 | tr '\n' ' ')"
     sleep 10
   done ) > "smoke/$NAME-heartbeat.txt" 2>&1 &
 BEAT_PID=$!
