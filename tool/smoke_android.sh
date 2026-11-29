@@ -46,7 +46,11 @@ infra() {
   cat /proc/pressure/memory /proc/pressure/cpu 2>/dev/null || true
   echo "--- emülatör çökme dökümleri ---"
   find /tmp/android-runner "$HOME/.android" -maxdepth 4 \( -name "*.dmp" -o -name "*crash*" -o -name "*.log" \) -mmin -60 2>/dev/null | head -20 || true
-  echo "infra" > "smoke/$NAME-result.txt"
+  if sudo -n coredumpctl --no-pager list 2>/dev/null | grep -q "SIGSEGV.*qemu-system"; then
+    echo "infra: qemu SIGSEGV (emülatör süreci çöktü)" > "smoke/$NAME-result.txt"
+  else
+    echo "infra" > "smoke/$NAME-result.txt"
+  fi
   exit 2
 }
 fail() {

@@ -114,8 +114,12 @@ jobs:
       # temiz bir emülatörde (ilk denemeyle aynı bayraklar) bir kez daha;
       # gerçek çökme iki denemede de düşer.
       # smoke-fix-2911b: 3 çekirdek; yeniden deneme ilk denemeyle aynı emülatör bayraklarıyla.
+      # smoke-fix-2911d: emülatör 37.3.10 oyun merkezlerinde rastgele qemu SIGSEGV veriyor (host çökmesi,
+      # uygulama değil): yalnız altyapı kaybında en çok 4 temiz deneme; uygulama hatası hemen düşürür.
       - name: Retry on a fresh emulator (${{ matrix.profile }})
+        id: emu2
         if: steps.cls.outputs.retry == '1'
+        continue-on-error: true
         timeout-minutes: 30
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
@@ -131,6 +135,64 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry
+      - name: Classify attempt 2 (${{ matrix.profile }})
+        id: cls2
+        if: steps.emu2.outcome == 'failure'
+        run: |
+          r=$(cat "smoke/${{ matrix.profile }}-retry-result.txt" 2>/dev/null || echo "no result")
+          echo "deneme 2: $r"
+          case "$r" in
+            app:*) echo "::error::uygulama hatası (yeniden denenmez): $r"; exit 1 ;;
+          esac
+          echo "::warning::altyapı aksaklığı ($r): temiz emülatörde bir kez daha"
+          echo "retry=1" >> "$GITHUB_OUTPUT"
+      - name: Retry on a fresh emulator, attempt 3 (${{ matrix.profile }})
+        id: emu3
+        if: steps.cls2.outputs.retry == '1'
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          cores: 3
+          ram-size: 4096M
+          heap-size: 576M
+          disk-size: 6G
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          disable-animations: true
+          script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry3
+      - name: Classify attempt 3 (${{ matrix.profile }})
+        id: cls3
+        if: steps.emu3.outcome == 'failure'
+        run: |
+          r=$(cat "smoke/${{ matrix.profile }}-retry3-result.txt" 2>/dev/null || echo "no result")
+          echo "deneme 3: $r"
+          case "$r" in
+            app:*) echo "::error::uygulama hatası (yeniden denenmez): $r"; exit 1 ;;
+          esac
+          echo "::warning::altyapı aksaklığı ($r): temiz emülatörde bir kez daha"
+          echo "retry=1" >> "$GITHUB_OUTPUT"
+      - name: Retry on a fresh emulator, attempt 4 (${{ matrix.profile }})
+        if: steps.cls3.outputs.retry == '1'
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          cores: 3
+          ram-size: 4096M
+          heap-size: 576M
+          disk-size: 6G
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          disable-animations: true
+          script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
