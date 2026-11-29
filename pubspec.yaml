@@ -87,6 +87,10 @@ dependencies:
     git:
       url: https://github.com/taktemurr-ops/oyun-ok-yonu
       ref: 0e7d0d66d6bf3ac2ecebdac21bbe6505475990b8
+  oyun_hafiza_sarayi:
+    git:
+      url: https://github.com/taktemurr-ops/oyun-hafiza-sarayi
+      ref: 91fef4558cfe30dbf7f60579211da221a4cef205
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -104,7 +108,7 @@ dependency_overrides:
   zihin_motoru:
     git:
       url: https://github.com/taktemurr-ops/zihin-motoru
-      ref: 5df20d1d972481d5f1d750488865461cc6ed072e
+      ref: 8e8ec36c644124820abf613807fd5fd4ddfcfc98
 
 dev_dependencies:
   flutter_test:

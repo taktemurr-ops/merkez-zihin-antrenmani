@@ -26,6 +26,7 @@ void main() {
       'oyun-kestirme-ustasi',
       'oyun-iz-surme',
       'oyun-ok-yonu',
+      'oyun-hafiza-sarayi',
     ]);
     final all = hubConfig.allGames.map((g) => g.gameId).toList();
     expect(all.length, ids.length + 0);

@@ -1,7 +1,7 @@
-Zihin Antrenmanı 18 kısa egzersizi üç alanda topluyor: hafıza, dikkat ve hız, mantık ve uzam. Günlük Zihin Programı her gün farklı üç egzersiz seçer; her egzersizin ilerlemesi, görevleri ve başarımları ayrıdır. Egzersizler eğlence ve alıştırma içindir, tıbbi bir iddia taşımaz.
+Zihin Antrenmanı 19 kısa egzersizi üç alanda topluyor: hafıza, dikkat ve hız, mantık ve uzam. Günlük Zihin Programı her gün farklı üç egzersiz seçer; her egzersizin ilerlemesi, görevleri ve başarımları ayrıdır. Egzersizler eğlence ve alıştırma içindir, tıbbi bir iddia taşımaz.
 
 • Her gün: Günlük Zihin Programı
-• Hafıza: Renk Dizisi, Görsel Hafıza, Geri Hafıza, Yüz ve İsim, Rakam Dizisi, Kelime Hafızası
+• Hafıza: Renk Dizisi, Görsel Hafıza, Geri Hafıza, Yüz ve İsim, Rakam Dizisi, Kelime Hafızası, Hafıza Sarayı
 • Dikkat ve hız: Renk mi Kelime mi, Sayı Tablosu, Tepki ve Odak, Hızlı Hesap, Çift Görev, Görsel Arama, İz Sürme, Ok Yönü
 • Mantık ve uzam: Örüntü Tamamla, Uzamsal Döndürme, Kestirme Ustası
 

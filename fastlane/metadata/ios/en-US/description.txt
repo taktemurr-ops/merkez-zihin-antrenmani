@@ -1,7 +1,7 @@
-Brain Training groups 18 short exercises into three areas: memory, attention and speed, and logic and spatial thinking. The Daily Brain Plan picks three different exercises every day, and each exercise keeps its own progress, missions and achievements. The exercises are for fun and practice and make no medical claims.
+Brain Training groups 19 short exercises into three areas: memory, attention and speed, and logic and spatial thinking. The Daily Brain Plan picks three different exercises every day, and each exercise keeps its own progress, missions and achievements. The exercises are for fun and practice and make no medical claims.
 
 • Every day: Daily Brain Plan
-• Memory: Color Sequence, Visual Memory, N-Back, Faces and Names, Digit Span, Word Memory
+• Memory: Color Sequence, Visual Memory, N-Back, Faces and Names, Digit Span, Word Memory, Memory Palace
 • Attention and speed: Color or Word, Number Table, Reflex and Focus, Quick Math, Double Duty, Visual Search, Trail Tracer, Arrow Focus
 • Logic and space: Pattern Finish, Spatial Rotation, Estimation Master
 

@@ -1,7 +1,7 @@
-Gehirntraining vereint 18 kurze Gehirnübungen in einer App mit eigenem Design: Gedächtnis, Aufmerksamkeit und Tempo, Logik und Raumdenken. Jede Übung hat eigenen Fortschritt, Missionen und Erfolge; das Tägliche Gehirnprogramm bringt jeden Tag drei andere Übungen. Die Übungen dienen Spaß und Training und erheben keine medizinischen Ansprüche.
+Gehirntraining vereint 19 kurze Gehirnübungen in einer App mit eigenem Design: Gedächtnis, Aufmerksamkeit und Tempo, Logik und Raumdenken. Jede Übung hat eigenen Fortschritt, Missionen und Erfolge; das Tägliche Gehirnprogramm bringt jeden Tag drei andere Übungen. Die Übungen dienen Spaß und Training und erheben keine medizinischen Ansprüche.
 
 • Jeden Tag: Tägliches Gehirnprogramm
-• Gedächtnis: Farbfolge, Bildgedächtnis, N-Back, Gesichter und Namen, Zahlenspanne, Wortgedächtnis
+• Gedächtnis: Farbfolge, Bildgedächtnis, N-Back, Gesichter und Namen, Zahlenspanne, Wortgedächtnis, Gedächtnispalast
 • Aufmerksamkeit und Tempo: Farbe oder Wort, Zahlentafel, Reaktion und Fokus, Kopfrechnen, Doppelaufgabe, Visuelle Suche, Spurensucher, Pfeilfokus
 • Logik und Raum: Muster ergänzen, Räumliche Drehung, Schätzmeister
 
@@ -11,7 +11,7 @@ Highlights
 • Tipps zeigen die Folge erneut oder entfernen eine falsche Option; Zeit und Trefferquote sind stets sichtbar.
 • Tägliche und wöchentliche Level, Aufgaben, Erfolge und 33 Sprachen.
 • Offline spielbar auf Handy, Tablet und im Web.
-• Kein Glücksspiel, keine Wetten, keine Inhalte ab 18; für alle Altersgruppen geeignet.
+• Kein Glücksspiel, keine Wetten, keine Inhalte ab 19; für alle Altersgruppen geeignet.
 • Rätsel des Tages: Heute lösen alle dasselbe Rätsel · Heutige Rangliste · Ergebnis teilen
 • Familienturnier: 2–8 Spieler auf einem Gerät, abwechselnd
 

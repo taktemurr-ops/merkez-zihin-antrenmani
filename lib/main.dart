@@ -4,6 +4,7 @@ import 'package:oyun_gorsel_arama/oyun_gorsel_arama.dart';
 import 'package:oyun_gorsel_hafiza_izgarasi/oyun_gorsel_hafiza_izgarasi.dart';
 import 'package:oyun_gunluk_beyin_egzersizi_programi/oyun_gunluk_beyin_egzersizi_programi.dart';
 import 'package:oyun_hafiza_dizisi/oyun_hafiza_dizisi.dart';
+import 'package:oyun_hafiza_sarayi/oyun_hafiza_sarayi.dart';
 import 'package:oyun_hizli_hesap/oyun_hizli_hesap.dart';
 import 'package:oyun_iz_surme/oyun_iz_surme.dart';
 import 'package:oyun_kelime_hafizasi/oyun_kelime_hafizasi.dart';
@@ -118,6 +119,7 @@ final hubConfig = HubConfig(
     kestirmeConfig,
     izSurmeConfig,
     okYonuConfig,
+    hafizaSarayiConfig,
   ],
   starters: ['oyun-gunluk-beyin-egzersizi-programi', 'oyun-hafiza-dizisi', 'oyun-stroop-testi'],
   covers: const {
@@ -139,6 +141,7 @@ final hubConfig = HubConfig(
     'oyun-kestirme-ustasi': GameCover('estimc'),
     'oyun-iz-surme': GameCover('trailmkc'),
     'oyun-ok-yonu': GameCover('flankc'),
+    'oyun-hafiza-sarayi': GameCover('ek6palace'),
   },
   defaultCover: const GameCover('pads', v: 1),
   sections: [
@@ -215,7 +218,7 @@ final hubConfig = HubConfig(
           'Trí nhớ',
           'Memorya',
         ],
-        ids: ['oyun-hafiza-dizisi', 'oyun-gorsel-hafiza-izgarasi', 'oyun-n-geri', 'oyun-yuz-ve-isim', 'oyun-rakam-dizisi', 'oyun-kelime-hafizasi']),
+        ids: ['oyun-hafiza-dizisi', 'oyun-gorsel-hafiza-izgarasi', 'oyun-n-geri', 'oyun-yuz-ve-isim', 'oyun-rakam-dizisi', 'oyun-kelime-hafizasi', 'oyun-hafiza-sarayi']),
     HubSection(
         title: [
           'Dikkat ve hız',

@@ -1,7 +1,7 @@
-Hjernetrening samler 18 korte hjerneøvelser i én app med eget design: hukommelse, oppmerksomhet og fart, logikk og romforståelse. Hver øvelse har egen fremgang, oppdrag og prestasjoner; Daglig Hjerneplan gir tre ulike øvelser hver dag. Øvelsene er for moro og trening og har ingen medisinske påstander.
+Hjernetrening samler 19 korte hjerneøvelser i én app med eget design: hukommelse, oppmerksomhet og fart, logikk og romforståelse. Hver øvelse har egen fremgang, oppdrag og prestasjoner; Daglig Hjerneplan gir tre ulike øvelser hver dag. Øvelsene er for moro og trening og har ingen medisinske påstander.
 
 • Hver dag: Daglig Hjerneplan
-• Hukommelse: Fargerekke, Visuell Hukommelse, N-Tilbake, Ansikter og Navn, Tallrekke, Ordminne
+• Hukommelse: Fargerekke, Visuell Hukommelse, N-Tilbake, Ansikter og Navn, Tallrekke, Ordminne, Minnepalasset
 • Oppmerksomhet og fart: Farge eller Ord, Talltabell, Reaksjon og Fokus, Hoderegning, Dobbeltoppgave, Visuelt Søk, Sporfinner, Pilfokus
 • Logikk og rom: Fullfør Mønsteret, Romlig Rotasjon, Mester i Anslag
 
