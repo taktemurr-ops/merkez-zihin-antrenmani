@@ -1,4 +1,4 @@
-Brain Training brings 18 short brain exercises together in one app with our own original design: memory, attention and speed, logic and spatial thinking. Each exercise keeps its own progress, missions and achievements; the Daily Brain Plan serves three different exercises every day. The exercises are for fun and practice and make no medical claims.
+Brain Training groups 18 short exercises into three areas: memory, attention and speed, and logic and spatial thinking. The Daily Brain Plan picks three different exercises every day, and each exercise keeps its own progress, missions and achievements. The exercises are for fun and practice and make no medical claims.
 
 • Every day: Daily Brain Plan
 • Memory: Color Sequence, Visual Memory, N-Back, Faces and Names, Digit Span, Word Memory
@@ -6,13 +6,13 @@ Brain Training brings 18 short brain exercises together in one app with our own 
 • Logic and space: Pattern Finish, Spatial Rotation, Estimation Master
 
 Highlights
-• 100,000 levels per exercise; sequence length, grid size and pace grow step by step, and every level is checked against its rules.
-• Ten difficulty steps: relaxed early levels, expert challenges later.
+• 100,000 levels per exercise; sequence length, grid size and pace grow step by step.
+• Ten difficulty steps; the first rounds help you settle in.
 • Hints replay the sequence or remove a wrong option; time and accuracy show every round.
-• Daily and weekly levels, missions, achievements and 33 languages.
-• Plays offline on phones, tablets and the web.
-• No gambling, betting or 18+ content; suitable for all ages.
-• 🧩 Puzzle of the Day: Everyone gets the same puzzle today. How fast are you? 🔥 · Today's leaderboard · Share result
-• 🏆 Family Tournament: 2–8 players on one device, take turns!
+• Puzzle of the Day: everyone plays the same round each day; see your place on the daily leaderboard and share the result.
+• Family Tournament: 2–8 players take turns on one device.
+• Daily and weekly levels, missions and achievements; 33 languages.
+• Offline on phones, tablets and the web.
+• No gambling, betting or 18+ content.
 
-Purchases (such as removing ads) apply to every game in the app.
+Purchases such as ad removal cover every game in the app.

@@ -1,1 +1,1 @@
-18 zihin egzersizi: hafıza, dikkat, hız ve mantık bir arada!
+18 kısa egzersiz: renk dizisi, sayı tablosu, renk mi kelime mi, uzamsal döndürme. Günlük program her gün üç tane seçer; tıbbi iddia taşımaz.
