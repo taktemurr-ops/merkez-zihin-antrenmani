@@ -31,6 +31,7 @@ jobs:
       matrix:
         profile: [pixel_7, pixel_tablet]
         # smoke-fix-2911c: doğal ekran çözünürlüğü (küçültülmüş ekranda emülatör 37.3.10 qemu SIGSEGV).
+    # smoke-fix-2911e: emülatör ses arka ucu -audio wav (-noaudio ile qemu SIGSEGV).
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -94,7 +95,7 @@ jobs:
           heap-size: 576M
           disk-size: 6G
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -audio wav -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.profile }}
       # smoke-fix-2911: yalnız altyapı aksaklığı (çıkış 2 / sonuç yazılmadı) yeniden
@@ -132,7 +133,7 @@ jobs:
           heap-size: 576M
           disk-size: 6G
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -audio wav -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry
       - name: Classify attempt 2 (${{ matrix.profile }})
@@ -162,7 +163,7 @@ jobs:
           heap-size: 576M
           disk-size: 6G
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -audio wav -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry3
       - name: Classify attempt 3 (${{ matrix.profile }})
@@ -190,7 +191,7 @@ jobs:
           heap-size: 576M
           disk-size: 6G
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -Vulkan
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -audio wav -no-boot-anim -camera-back none -feature -Vulkan
           disable-animations: true
           script: bash tool/smoke_android.sh ${{ matrix.profile }}-retry4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
