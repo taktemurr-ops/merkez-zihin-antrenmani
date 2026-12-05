@@ -5,6 +5,7 @@ name: Redesign screenshots (10 hub screens)
 on:
   push:
     branches: [redesign]
+    paths-ignore: ['.github/**', 'integration_test/**', 'tool/**', 'fastlane/**']
   workflow_dispatch:
 
 permissions:

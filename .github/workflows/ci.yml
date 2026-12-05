@@ -295,6 +295,8 @@ jobs:
   # Çıktı: test sürümünde merkez-zihin-antrenmani<ek>.apk (arm64) ve <ek>-armeabi-v7a.apk,
   # ayrıca AppGallery'ye yüklenecek AAB/APK yapıtı (merkez-zihin-antrenmani-<mağaza>).
   stores:
+    # redesign dalında mağaza paketleri derlenmez (yalnız test APK'sı).
+    if: github.ref != 'refs/heads/redesign'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
