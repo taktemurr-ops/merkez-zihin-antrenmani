@@ -35,13 +35,14 @@ import 'store_texts.dart';
 /// Play: telefon 1080×1920, 7" tablet 1200×1920, 10" tablet 1600×2560.
 /// App Store: iPhone 6,7" 1290×2796, 6,5" 1242×2688, iPad 13" 2064×2752.
 /// Hepsi çerçevesiz (Apple 2.3.3); üstte başlık bandı, altında gerçek ekran.
+/// Tabletler büyütülmüş ölçekte çizilir (telefon düzenli ekranlar okunaklı kalsın).
 const _targets = <(String, Size, double)>[
   ('phone', Size(360, 640), 3),
-  ('tablet7', Size(600, 960), 2),
-  ('tablet10', Size(800, 1280), 2),
+  ('tablet7', Size(480, 768), 2.5),
+  ('tablet10', Size(640, 1024), 2.5),
   ('iosphone', Size(430, 932), 3),
   ('iosphone65', Size(414, 896), 3),
-  ('iospad', Size(1032, 1376), 2),
+  ('iospad', Size(688, 2752 / 3), 3),
 ];
 
 final _shotKey = GlobalKey();
