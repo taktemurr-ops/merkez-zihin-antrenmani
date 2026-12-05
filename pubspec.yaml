@@ -13,84 +13,84 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 9b9e4186ed9b10d1b4ffd7b7deeec5376b304b34
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   # Merkezdeki oyunlar (her biri kendi deposunda)
   oyun_gunluk_beyin_egzersizi_programi:
     git:
       url: https://github.com/taktemurr-ops/oyun-gunluk-beyin-egzersizi-programi
-      ref: 7fbdfc820a9f210762cd7862727f64f6679e20dc
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_hafiza_dizisi:
     git:
       url: https://github.com/taktemurr-ops/oyun-hafiza-dizisi
-      ref: 120a6c3e8ae134e900c319025ef4026e767e9de9
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_gorsel_hafiza_izgarasi:
     git:
       url: https://github.com/taktemurr-ops/oyun-gorsel-hafiza-izgarasi
-      ref: b09ec3ef5b71cc0c5614d4f277f0fed52beb10bf
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_n_geri:
     git:
       url: https://github.com/taktemurr-ops/oyun-n-geri
-      ref: 4084ced8507db6b50d8d7e2e638cf6ce6e2d6561
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_yuz_ve_isim:
     git:
       url: https://github.com/taktemurr-ops/oyun-yuz-ve-isim
-      ref: a399f4d7dbc5814cb3b4435557e8226d9d0a7c8d
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_stroop_testi:
     git:
       url: https://github.com/taktemurr-ops/oyun-stroop-testi
-      ref: 7f7ddeaba796d4f6e1ab73a64a948935db24c2fb
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_schulte_tablosu:
     git:
       url: https://github.com/taktemurr-ops/oyun-schulte-tablosu
-      ref: 639a1fd2287063b4453512c44c8a05d4518e748c
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_tepki_ve_odak:
     git:
       url: https://github.com/taktemurr-ops/oyun-tepki-ve-odak
-      ref: 1b4add83722515e222f55c17b023ff0a4ad4f1d8
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_hizli_hesap:
     git:
       url: https://github.com/taktemurr-ops/oyun-hizli-hesap
-      ref: 9046a3a2b91ea77bd7647bf6bd7369f65b16f06f
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_cift_gorev:
     git:
       url: https://github.com/taktemurr-ops/oyun-cift-gorev
-      ref: afb20cfc303680bf101a89f04c012a707baeabfe
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_rakam_dizisi:
     git:
       url: https://github.com/taktemurr-ops/oyun-rakam-dizisi
-      ref: 9d9ee3370abfd3b2e030962b8de11d4d43e99702
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_gorsel_arama:
     git:
       url: https://github.com/taktemurr-ops/oyun-gorsel-arama
-      ref: dd429b5475a8d7a3dcf4624dee9b612bc436fc2a
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_kelime_hafizasi:
     git:
       url: https://github.com/taktemurr-ops/oyun-kelime-hafizasi
-      ref: 24252df97d8c8538e2116786d68b949567d83e42
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_oruntu_tamamlama:
     git:
       url: https://github.com/taktemurr-ops/oyun-oruntu-tamamlama
-      ref: aff791b64f84587954c3a4801df992b91a3baa7a
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_uzamsal_dondurme:
     git:
       url: https://github.com/taktemurr-ops/oyun-uzamsal-dondurme
-      ref: 5ff77389fc4ff1a7e3bf7978fc8df5aeac54b521
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_kestirme_ustasi:
     git:
       url: https://github.com/taktemurr-ops/oyun-kestirme-ustasi
-      ref: 316a54db6e358649cb12365b767ceb99ff6bacf6
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_iz_surme:
     git:
       url: https://github.com/taktemurr-ops/oyun-iz-surme
-      ref: 47a5974898895760a87141cb6c21df78f2a1d8ec
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_ok_yonu:
     git:
       url: https://github.com/taktemurr-ops/oyun-ok-yonu
-      ref: 0e7d0d66d6bf3ac2ecebdac21bbe6505475990b8
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   oyun_hafiza_sarayi:
     git:
       url: https://github.com/taktemurr-ops/oyun-hafiza-sarayi
-      ref: 91fef4558cfe30dbf7f60579211da221a4cef205
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -104,11 +104,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 9b9e4186ed9b10d1b4ffd7b7deeec5376b304b34
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
   zihin_motoru:
     git:
       url: https://github.com/taktemurr-ops/zihin-motoru
-      ref: 5580331312cc432a3378c216bfc356431e3778f3
+      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
 
 dev_dependencies:
   flutter_test:
