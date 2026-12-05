@@ -1399,6 +1399,14 @@ def main():
     draw_motif(a12, 480, 480, 520)
     a12.save("assets/branding/splash_android12.png")
     ic.convert("RGB").resize((512, 512)).save("store/icon_512.png")
+    # Yeni tasarım ikonları (adaptif ön/arka plan, tek renk katman, 1024 ve 512):
+    # depoda hazır gelir, üretilen eski ikonun yerine geçer.
+    rd = "assets/redesign_icons"
+    if os.path.isdir(rd):
+        import shutil
+        for n in ("icon.png", "icon_foreground.png", "icon_background.png", "icon_monochrome.png"):
+            shutil.copy(os.path.join(rd, n), os.path.join("assets/branding", n))
+        shutil.copy(os.path.join(rd, "play_icon_512.png"), "store/icon_512.png")
     for lang in ("tr", "en"):
         feature_graphic(lang).save(f"store/feature_graphic_{lang}.png")
         for i in range(4):
