@@ -80,7 +80,12 @@ void main() {
     final cfg = hub.hubConfig;
     final design = rdDesignFor(cfg.hubId)!;
     final style = rdLookStyle(design, look.approvedStyle);
-    final theme = buildStudioTheme(style.look);
+    // Test ortamında tema yazıları da gerçek yazı tipiyle çizilsin.
+    final base = buildStudioTheme(style.look);
+    final theme = base.copyWith(
+      textTheme: base.textTheme.apply(fontFamily: 'Roboto'),
+      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: 'Roboto'),
+    );
     final games = <GameConfig>[];
     for (final id in [...look.approvedStyle.featured, ...cfg.starters]) {
       for (final g in cfg.allGames) {
@@ -131,7 +136,7 @@ void main() {
       tester.takeException();
     }
     // Tasarım PDF'inde karşılığı olmayan ekranlar (aynı tasarım diliyle).
-    for (final x in const ['shop','settings','achievements','stats','daily','items','gamehome','missions','history','tournament','globaldaily','parents','gate','tv','feedback','consent','legal']) {
+    for (final x in const ['moreapps','shop','settings','achievements','stats','daily','items','gamehome','missions','history','tournament','globaldaily','parents','gate','tv','feedback','consent','legal']) {
       await rdDebugOpen(ctx, 'home');
       await tester.pump();
       try {
