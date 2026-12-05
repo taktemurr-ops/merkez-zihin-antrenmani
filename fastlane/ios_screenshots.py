@@ -28,7 +28,8 @@ import sys
 from PIL import Image
 
 PHONE = {(1290, 2796)}
-IPAD = {(2732, 2048), (2048, 2732)}
+IPAD = {(2732, 2048), (2048, 2732), (2064, 2752), (2752, 2064)}
+PHONE65 = {(1242, 2688)}
 ALIAS = {"no": "nb"}
 
 
@@ -44,8 +45,8 @@ def game_layout(sg, loc):
         phones = sorted(glob.glob(os.path.join(d, "iosphone_*.png")), key=num)
         pads = sorted(glob.glob(os.path.join(d, "iospad_*.png")), key=num)
         if phones or pads:
-            return phones, pads
-    return [], []
+            return phones, pads, sorted(glob.glob(os.path.join(d, "iosphone65_*.png")), key=num)
+    return [], [], []
 
 
 def app_layout(sg, loc):
@@ -54,8 +55,8 @@ def app_layout(sg, loc):
         phones = sorted(glob.glob(os.path.join(d, "*_iphone69.png")), key=num)
         pads = sorted(glob.glob(os.path.join(d, "*_ipad13.png")), key=num)
         if phones or pads:
-            return phones, pads
-    return [], []
+            return phones, pads, []
+    return [], [], []
 
 
 def main(sg, out, meta):
@@ -63,12 +64,13 @@ def main(sg, out, meta):
     for loc in sorted(os.listdir(meta)):
         if not os.path.isdir(os.path.join(meta, loc)):
             continue
-        phones, pads = app_layout(sg, loc) if os.path.isdir(os.path.join(sg, "appstore")) else game_layout(sg, loc)
+        phones, pads, phones65 = app_layout(sg, loc) if os.path.isdir(os.path.join(sg, "appstore")) else game_layout(sg, loc)
         if not phones and not pads:
             continue
         dst = os.path.join(out, loc)
         os.makedirs(dst, exist_ok=True)
-        for kind, files, sizes, tag in (("iPhone", phones, PHONE, "iPhone_69"), ("iPad", pads, IPAD, "iPad_13")):
+        for kind, files, sizes, tag in (("iPhone", phones, PHONE, "iPhone_69"), ("iPhone", phones65, PHONE65, "iPhone_65"),
+                                        ("iPad", pads, IPAD, "iPad_13")):
             for i, p in enumerate(files[:10], 1):
                 img = Image.open(p)
                 if img.size not in sizes:

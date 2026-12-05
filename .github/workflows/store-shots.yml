@@ -1,7 +1,9 @@
-name: Store screenshots (33 languages, phone + tablet + feature graphic)
+name: Store screenshots (33 languages, Play phone/7"/10" + iPhone 6.7"/6.5" + iPad 13" + feature graphic)
 
-# Gerçek oyun ekranlarından mağaza görselleri üretir; elle başlatılır.
-# Sonuç: "store" sürümüne store-graphics.zip olarak yüklenir.
+# Yeni tasarımın gerçek ekranlarından mağaza görselleri üretir; elle başlatılır.
+# main dalında "store" sürümüne, diğer dallarda (redesign) yalnız
+# "redesign-store" ön sürümüne store-graphics.zip olarak yüklenir; Play ve
+# App Store akışları yalnız "store" sürümünü okur.
 on:
   workflow_dispatch:
     inputs:
@@ -20,6 +22,13 @@ jobs:
   shots:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk:
+          - "tr,en,de,es,fr,ar,fa,he,ur,ru,uk"
+          - "pl,cs,ro,hu,el,it,pt,nl,sv,da,nb"
+          - "fi,ja,ko,zh,hi,bn,id,ms,th,vi,fil"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -32,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev xvfb libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev libjsoncpp-dev \
-            fonts-noto-core fonts-noto-cjk fonts-noto-ui-core fonts-noto-color-emoji
+            libmpv-dev mpv fonts-noto-core fonts-noto-cjk fonts-noto-ui-core fonts-noto-color-emoji
           fc-cache -f >/dev/null
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -42,18 +51,22 @@ jobs:
       - run: |
           flutter create --platforms=android,ios,web,linux --org com.gamestudio100 --project-name merkez_zihin_antrenmani .
           python tool/patch_platforms.py
-          # Sosyal özellikler: davet bağlantıları ve yerel ağ izni (studio-core tool/social_platforms.py; eski çekirdekte yoksa atlanır)
-          [ -f .dart_tool/package_config.json ] || flutter pub get
-          SC=$(python3 -c "import json,os;from urllib.parse import urlparse,unquote;c=json.load(open('.dart_tool/package_config.json'));u=[p['rootUri'] for p in c['packages'] if p['name']=='studio_core'];u=u[0] if u else '';p=unquote(urlparse(u).path) if u.startswith('file:') else (os.path.normpath(os.path.join('.dart_tool',u)) if u else '');print(p)")
-          if [ -n "$SC" ] && [ -f "$SC/tool/social_platforms.py" ]; then FIREBASE_PROJECT_ID="${{ secrets.FIREBASE_PROJECT_ID }}" FIREBASE_IOS_APP_ID="${{ secrets.FIREBASE_IOS_APP_ID }}" python3 "$SC/tool/social_platforms.py" .; fi
           flutter pub get
       - name: Render on the build machine (Linux desktop, no emulator)
-        run: bash tool/store_shots.sh "${{ github.event.inputs.langs }}"
-      - run: python tool/crop_store.py
+        run: |
+          L="${{ github.event.inputs.langs }}"
+          if [ -n "$L" ]; then
+            # Seçili diller yalnız ilk parçada çizilir.
+            [ "${{ strategy.job-index }}" = "0" ] || exit 0
+          else
+            L="${{ matrix.chunk }}"
+          fi
+          bash tool/store_shots.sh "$L"
+      - run: python tool/rd_store_pack.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: store-shots
+          name: store-shots-${{ strategy.job-index }}
           path: shots/store/
           retention-days: 30
 
@@ -61,9 +74,6 @@ jobs:
     needs: shots
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: "3.12"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: store-shots*
@@ -72,40 +82,11 @@ jobs:
       - run: |
           cd all && zip -qr ../store-graphics.zip . && cd ..
           ls -la store-graphics.zip
+          find all -name '*.png' | wc -l
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view store -R ${{ github.repository }} >/dev/null 2>&1 || \
-            gh release create store -R ${{ github.repository }} --title "Mağaza görselleri" --notes "33 dilde telefon/tablet ekran görüntüleri ve öne çıkan görsel." --prerelease
-          gh release upload store store-graphics.zip -R ${{ github.repository }} --clobber
-      - name: Preview sheet (first language) on store-preview branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pip install pillow==11.0.0 >/dev/null
-          python - <<'PY'
-          import glob, os
-          from PIL import Image
-          files = sorted(glob.glob('all/**/*.png', recursive=True))
-          langs = sorted({os.path.basename(os.path.dirname(f)) for f in files})
-          lang = 'tr' if 'tr' in langs else langs[0]
-          pick = [f for f in files if os.path.basename(os.path.dirname(f)) == lang]
-          thumbs = []
-          for f in pick:
-              im = Image.open(f).convert('RGB')
-              im.thumbnail((360, 360))
-              thumbs.append(im)
-          w = sum(t.width for t in thumbs) + 10 * (len(thumbs) + 1)
-          h = max(t.height for t in thumbs) + 20
-          sheet = Image.new('RGB', (w, h), (40, 40, 40))
-          x = 10
-          for t in thumbs:
-              sheet.paste(t, (x, 10)); x += t.width + 10
-          os.makedirs('preview', exist_ok=True)
-          sheet.save('preview/sheet.jpg', quality=85)
-          PY
-          cd preview
-          git init -q -b store-preview
-          git config user.name "store-bot"; git config user.email "store-bot@users.noreply.github.com"
-          git add sheet.jpg && git commit -qm "Mağaza görselleri önizleme"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" store-preview
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then TAG=store; else TAG=redesign-store; fi
+          gh release view $TAG -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create $TAG -R ${{ github.repository }} --target "${{ github.sha }}" --title "Mağaza görselleri ($TAG)" --notes "33 dilde Play telefon/7\"/10\" tablet, iPhone 6.7\"/6.5\", iPad 13\" ekran görüntüleri ve öne çıkan görsel." --prerelease
+          gh release upload $TAG store-graphics.zip -R ${{ github.repository }} --clobber

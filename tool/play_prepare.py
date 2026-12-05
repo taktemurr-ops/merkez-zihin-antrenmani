@@ -44,8 +44,10 @@ def game_sources():
             continue
         phones = sorted(glob.glob(os.path.join(d, 'phone_*.png')), key=num)
         tablets = sorted(glob.glob(os.path.join(d, 'tablet_*.png')), key=num)
+        t7 = sorted(glob.glob(os.path.join(d, 'tablet7_*.png')), key=num) or tablets
+        t10 = sorted(glob.glob(os.path.join(d, 'tablet10_*.png')), key=num) or tablets
         feat = (glob.glob(os.path.join(d, 'feature_*.png')) or [None])[0]
-        out[ALIAS.get(lang, lang)] = (phones, tablets, feat)
+        out[ALIAS.get(lang, lang)] = (phones, (t7, t10), feat)
     return out
 
 
@@ -59,7 +61,8 @@ def app_sources():
         phones = sorted(glob.glob(os.path.join(img, 'phoneScreenshots', '*.png')), key=num)
         tablets = sorted(glob.glob(os.path.join(img, 'tenInchScreenshots', '*.png')), key=num)
         feat = os.path.join(img, 'featureGraphic.png')
-        out[loc] = (phones, tablets, feat if os.path.exists(feat) else None)
+        t7 = sorted(glob.glob(os.path.join(img, 'sevenInchScreenshots', '*.png')), key=num) or tablets
+        out[loc] = (phones, (t7, tablets), feat if os.path.exists(feat) else None)
     return out
 
 
@@ -90,8 +93,8 @@ for loc in locales:
     if feat:
         shutil.copy(feat, os.path.join(img, 'featureGraphic.png'))
         total += 1
-    for folder, files in (('phoneScreenshots', phones), ('sevenInchScreenshots', tablets),
-                          ('tenInchScreenshots', tablets)):
+    for folder, files in (('phoneScreenshots', phones), ('sevenInchScreenshots', tablets[0]),
+                          ('tenInchScreenshots', tablets[1])):
         if not files:
             continue
         os.makedirs(os.path.join(img, folder))
