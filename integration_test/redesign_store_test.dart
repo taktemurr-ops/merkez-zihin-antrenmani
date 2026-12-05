@@ -74,8 +74,12 @@ Widget _store({required RdDesign d, required Size box, required bool rtl, requir
   final screen = Size(box.width, box.height - band);
   return Directionality(
     textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-    child: Align(
+    child: OverflowBox(
       alignment: Alignment.topLeft,
+      minWidth: 0,
+      minHeight: 0,
+      maxWidth: double.infinity,
+      maxHeight: double.infinity,
       child: RepaintBoundary(
         key: _shotKey,
         child: SizedBox(
@@ -123,8 +127,12 @@ Widget _feature({required RdDesign d, required String lang, required String titl
   final p = d.p;
   return Directionality(
     textDirection: Strings(lang).rtl ? TextDirection.rtl : TextDirection.ltr,
-    child: Align(
+    child: OverflowBox(
       alignment: Alignment.topLeft,
+      minWidth: 0,
+      minHeight: 0,
+      maxWidth: double.infinity,
+      maxHeight: double.infinity,
       child: RepaintBoundary(
         key: _shotKey,
         child: RdScope(
@@ -240,6 +248,11 @@ void main() {
       for (final g in games.take(3))
         (double sz) => RdArt(cover: cfg.coverFor(g.gameId), color: g.seedColor, icon: g.icon, size: sz, radius: sz * 0.18),
     ];
+    // Oyun ekranı öğretici penceresiz ve görselin dilinde açılsın.
+    final states = [for (final g in games.take(8)) (await tester.runAsync(() => s.stateFor(g)))!];
+    for (final st in states) {
+      st.save.stats['tutorial_seen'] = 1;
+    }
     const screens = ['home', 'explore', 'detail', 'play', 'result'];
     const only = String.fromEnvironment('LANGS');
     final langs = only.isEmpty ? Strings.languages : only.split(',');
@@ -247,6 +260,9 @@ void main() {
     for (final lang in langs) {
       final li = Strings.languages.indexOf(lang);
       final rtl = Strings(lang).rtl;
+      for (final st in states) {
+        st.save.language = lang;
+      }
       for (final (kind, box, ratio) in _targets) {
         _caption.value = storeCaptions[0][li];
         await tester.pumpWidget(_store(
