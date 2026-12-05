@@ -1,0 +1,70 @@
+name: tmp son shots
+
+on:
+  push:
+    branches: [tmp-ek6-son-shots]
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install pillow==11.0.0
+          python tool/generate_assets.py
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Fonts
+        run: sudo apt-get install -yq fonts-noto-core fonts-noto-color-emoji > /dev/null || (sudo apt-get update -q && sudo apt-get install -yq fonts-noto-core fonts-noto-color-emoji > /dev/null)
+      - run: flutter pub get
+      - name: Shots
+        run: flutter test test/son_shots_test.dart --reporter expanded 2>&1 | tail -60 || true
+      - name: Encode
+        run: |
+          python3 - <<'PY'
+          import base64, glob, io, os
+          from PIL import Image
+          d = '/tmp/sonshots'
+          files = sorted(glob.glob(d + '/*.png'))
+          print('dosyalar', [os.path.basename(f) for f in files])
+          def emit(tag, data):
+              b = base64.b64encode(data).decode()
+              for i in range(0, len(b), 3000):
+                  print(f'B64|{tag}|{b[i:i+3000]}')
+              print(f'B64END|{tag}|{len(data)}')
+          # İnceleme sayfası: ana + kaydırmalar yan yana
+          def sheet_of(names, tag):
+              pages = [f for f in names if os.path.exists(f'{d}/{f}.png')]
+              if not pages: return
+              ims = [Image.open(f'{d}/{p}.png').convert('RGB') for p in pages]
+              ims = [im.resize((450, round(450 * im.height / im.width)), Image.LANCZOS) for im in ims]
+              W = sum(i.width for i in ims) + 10 * (len(ims) + 1); H = max(i.height for i in ims) + 20
+              sheet = Image.new('RGB', (W, H), (90, 90, 90)); x = 10
+              for im in ims:
+                  sheet.paste(im, (x, 10)); x += im.width + 10
+              buf = io.BytesIO(); sheet.save(buf, 'JPEG', quality=82); emit(tag, buf.getvalue())
+          sheet_of(['ana', 'kaydir1', 'kaydir2', 'kaydir3'], 'sayfa.jpg')
+          sheet_of(['galeri', 'galeri1', 'galeri2', 'galeri3'], 'galeri.jpg')
+          if os.path.exists(f'{d}/kapaklar.png'):
+              im = Image.open(f'{d}/kapaklar.png').convert('RGB')
+              if im.width > 1350:
+                  im = im.resize((1350, round(1350 * im.height / im.width)), Image.LANCZOS)
+              buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85); emit('kapaklar.jpg', buf.getvalue())
+          for n in ['ana', 'galeri', 'kaydir1']:
+              if os.path.exists(f'{d}/{n}.png'):
+                  im = Image.open(f'{d}/{n}.png')
+                  buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True); emit(f'{n}.png', buf.getvalue())
+          PY
