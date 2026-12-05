@@ -158,6 +158,21 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      # redesign dalı: kullanıcı testi için imzalı evrensel APK (Play'e yükleme yok).
+      - name: Universal APK (redesign test)
+        if: github.ref == 'refs/heads/redesign'
+        run: |
+          flutter build apk --release $FB_DEFS --build-number=$((GITHUB_RUN_NUMBER + 100))
+          mkdir -p build/redesign && cp build/app/outputs/flutter-apk/app-release.apk build/redesign/merkez-zihin-antrenmani.apk
+          AAPT=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt
+          $AAPT dump badging build/redesign/merkez-zihin-antrenmani.apk | grep -E "^(package|application-label)" | head -40 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.ref == 'refs/heads/redesign'
+        with:
+          name: merkez-zihin-antrenmani-redesign
+          path: build/redesign/merkez-zihin-antrenmani.apk
+          retention-days: 14
+
       - name: Remove signing key file
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks"
@@ -185,6 +200,25 @@ jobs:
   # Needs Settings > Pages > Source = "GitHub Actions"; if Pages is off the
   # deploy is skipped without failing CI.
   # Test APK: tek tıkla indirilebilen sabit bağlantı (GitHub hesabı gerekmez).
+  # redesign dalı: evrensel test APK'sı "redesign-test" ön sürümüne (yayın yok).
+  redesign-apk:
+    if: github.ref == 'refs/heads/redesign'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: merkez-zihin-antrenmani-redesign
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view redesign-test >/dev/null 2>&1 || gh release create redesign-test --prerelease --target "$GITHUB_SHA" --title "Yeni tasarım testi" --notes "redesign dalı"
+          gh release upload redesign-test merkez-zihin-antrenmani.apk --clobber
+          gh release edit redesign-test --notes "Yeni tasarım testi — derleme ${GITHUB_SHA::7}, $(date -u '+%Y-%m-%d %H:%M') UTC"
+
   test-apk:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
