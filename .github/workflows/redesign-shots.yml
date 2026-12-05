@@ -39,6 +39,14 @@ jobs:
       - run: flutter pub get
       - name: Render redesign screens
         run: flutter test test/redesign_shots_test.dart --reporter expanded
+      - name: Print screenshots (base64 zip)
+        if: always()
+        run: |
+          cd shots && zip -qr ../rdshots.zip redesign && cd ..
+          echo "RDSHOTS-BEGIN"
+          base64 -w 0 rdshots.zip | fold -w 8000
+          echo
+          echo "RDSHOTS-END"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
