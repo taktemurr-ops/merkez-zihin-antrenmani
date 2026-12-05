@@ -136,7 +136,7 @@ void main() {
       tester.takeException();
     }
     // Tasarım PDF'inde karşılığı olmayan ekranlar (aynı tasarım diliyle).
-    for (final x in const ['moreapps','shop','settings','achievements','stats','daily','items','gamehome','missions','history','tournament','globaldaily','parents','gate','tv','feedback','consent','legal']) {
+    for (final x in const ['terms','termstext','kvkk','legalinfo','moreapps','shop','settings','achievements','stats','daily','items','gamehome','missions','history','tournament','globaldaily','parents','gate','tv','feedback','consent','legal']) {
       await rdDebugOpen(ctx, 'home');
       await tester.pump();
       try {
