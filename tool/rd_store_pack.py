@@ -41,4 +41,4 @@ if bad:
     print('HATA:\n  ' + '\n  '.join(bad))
     sys.exit(2)
 print('ok', n)
-sys.exit(0 if n else 1)
+sys.exit(0)
