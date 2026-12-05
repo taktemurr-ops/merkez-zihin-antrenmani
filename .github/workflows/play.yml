@@ -224,11 +224,11 @@ jobs:
             gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "$HUB $VERSION_NAME" --notes "İmzalı sürüm $VERSION_NAME ($VERSION_CODE). Play'e giden paket: .aab"
             gh release upload "$T" out/* --clobber
           else
-            # redesign dalı ana dalın "test" sürümüne dokunmaz.
-            REL=test; [ "$GITHUB_REF" = "refs/heads/redesign" ] && REL=redesign-test
-            gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --prerelease --target "$GITHUB_SHA" --title "Test sürümü ($REL)" --notes "Her başarılı derlemede güncellenir."
-            cp "out/$HUB-$VERSION_NAME-universal.apk" "$HUB-imzali-evrensel.apk"
-            gh release upload "$REL" "$HUB-imzali-evrensel.apk" --clobber
+            # redesign dalı ana dalın APK'sının üzerine yazmaz: ayrı adla konur.
+            N="$HUB-imzali-evrensel.apk"; [ "$GITHUB_REF" = "refs/heads/redesign" ] && N="$HUB-redesign.apk"
+            gh release view test >/dev/null 2>&1 || gh release create test --prerelease --target "$GITHUB_SHA" --title "Test sürümü" --notes "Her başarılı derlemede güncellenir."
+            cp "out/$HUB-$VERSION_NAME-universal.apk" "$N"
+            gh release upload test "$N" --clobber || [ "$GITHUB_REF" = "refs/heads/redesign" ]
           fi
 
   upload:

@@ -215,9 +215,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view redesign-test >/dev/null 2>&1 || gh release create redesign-test --prerelease --target "$GITHUB_SHA" --title "Yeni tasarım testi" --notes "redesign dalı"
-          gh release upload redesign-test merkez-zihin-antrenmani.apk --clobber
-          gh release edit redesign-test --notes "Yeni tasarım testi — derleme ${GITHUB_SHA::7}, $(date -u '+%Y-%m-%d %H:%M') UTC"
+          # Yeni sürüm (etiket) açmak yerine var olan "test" sürümüne ayrı adla
+          # konur; ana dalın dosyalarına dokunulmaz.
+          cp merkez-zihin-antrenmani.apk merkez-zihin-antrenmani-redesign.apk
+          if ! gh release upload redesign-test merkez-zihin-antrenmani-redesign.apk --clobber 2>/dev/null; then
+            gh release upload test merkez-zihin-antrenmani-redesign.apk --clobber
+          fi
 
   test-apk:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

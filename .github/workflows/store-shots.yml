@@ -1,9 +1,9 @@
 name: Store screenshots (33 languages, Play phone/7"/10" + iPhone 6.7"/6.5" + iPad 13" + feature graphic)
 
 # Yeni tasarımın gerçek ekranlarından mağaza görselleri üretir; elle başlatılır.
-# main dalında "store" sürümüne, diğer dallarda (redesign) yalnız
-# "redesign-store" ön sürümüne store-graphics.zip olarak yüklenir; Play ve
-# App Store akışları yalnız "store" sürümünü okur.
+# main dalında "store" sürümüne store-graphics.zip, diğer dallarda (redesign)
+# "test" sürümüne redesign-store-graphics.zip olarak yüklenir; Play ve
+# App Store akışları yalnız "store" sürümündeki store-graphics.zip'i okur.
 on:
   workflow_dispatch:
     inputs:
@@ -86,7 +86,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then TAG=store; else TAG=redesign-store; fi
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then TAG=store; else TAG=test; fi
           gh release view $TAG -R ${{ github.repository }} >/dev/null 2>&1 || \
             gh release create $TAG -R ${{ github.repository }} --target "${{ github.sha }}" --title "Mağaza görselleri ($TAG)" --notes "33 dilde Play telefon/7\"/10\" tablet, iPhone 6.7\"/6.5\", iPad 13\" ekran görüntüleri ve öne çıkan görsel." --prerelease
-          gh release upload $TAG store-graphics.zip -R ${{ github.repository }} --clobber
+          if [ "$TAG" = store ]; then
+            gh release upload store store-graphics.zip -R ${{ github.repository }} --clobber
+          else
+            # redesign: Play/App Store'un okuduğu "store" dosyasına dokunulmaz; ayrı adla "test" sürümüne.
+            cp store-graphics.zip redesign-store-graphics.zip
+            gh release upload test redesign-store-graphics.zip -R ${{ github.repository }} --clobber
+          fi
