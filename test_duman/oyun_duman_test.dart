@@ -71,6 +71,36 @@ String _frames(StackTrace? st) {
 
 final _shotKey = GlobalKey();
 
+/// Açık sayfa yığını (tanılama için).
+class _Obs extends NavigatorObserver {
+  final List<Route<dynamic>> stack = [];
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => stack.add(route);
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => stack.remove(route);
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) => stack.remove(route);
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    final i = oldRoute == null ? -1 : stack.indexOf(oldRoute);
+    if (i >= 0 && newRoute != null) stack[i] = newRoute;
+  }
+}
+
+final _obs = _Obs();
+
+/// Ekranda ne var (tanılama): bilinen anahtarlar ve sayfa yığını.
+String _where() {
+  final keys = <String>[];
+  for (final e in find.byWidgetPredicate((w) => w.key is ValueKey<String> && '${(w.key! as ValueKey<String>).value}'.startsWith('rd-')).evaluate()) {
+    final k = (e.widget.key! as ValueKey<String>).value;
+    if (!keys.contains(k)) keys.add(k);
+    if (keys.length > 8) break;
+  }
+  final play = find.byType(PlayScreen).evaluate().isNotEmpty;
+  return '[ekranda: ${play ? 'oyun ' : ''}${keys.join(' ')}; yığın: ${_obs.stack.map((r) => r is PopupRoute ? 'pencere' : r.runtimeType.toString().split('<').first).join(' > ')}]';
+}
+
 class _Run {
   final WidgetTester t;
   final String id;
@@ -88,7 +118,7 @@ class _Run {
     issues.add('$step: istisna: ${msg.length > 300 ? msg.substring(0, 300) : msg}$at');
   }
 
-  void issue(String step, String what) => issues.add('$step: $what');
+  void issue(String step, String what) => issues.add('$step: $what ${_where()}');
 
   /// Gerçek zamanlı kısa bekleme (arka plan işleri) + birkaç kare.
   Future<void> settle({int ms = 120, int pumps = 5}) async {
@@ -251,7 +281,12 @@ class _Run {
   Future<void> poke(String step, int n) async {
     final r = math.Random(id.hashCode);
     for (var i = 0; i < n; i++) {
-      if (play.evaluate().isEmpty) return;
+      // Tur bittiyse (oyun sayfası kapanıyor/sonuç geliyor) dokunuş durur:
+      // sonuç sayfasındaki düğmelere rastgele basılmasın.
+      final pe = play.evaluate();
+      if (pe.isEmpty || result.evaluate().isNotEmpty) return;
+      final route = ModalRoute.of(pe.first);
+      if (route == null || !route.isActive) return;
       final rect = t.getRect(play.first);
       final p = Offset(rect.left + rect.width * (0.06 + 0.88 * r.nextDouble()), rect.top + rect.height * (0.16 + 0.80 * r.nextDouble()));
       if (i % 4 == 3) {
@@ -304,6 +339,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       _log('DUMAN_BASLA|${g.gameId}');
       final run = _Run(tester, g.gameId);
+      _obs.stack.clear();
       final s = (await tester.runAsync(_services))!;
       final design = rdDesignFor(cfg.hubId)!;
       final style = rdLookStyle(design, look.approvedStyle);
@@ -323,6 +359,7 @@ void main() {
           darkTheme: theme,
           themeMode: ThemeMode.dark,
           locale: const Locale('tr'),
+          navigatorObservers: [_obs],
           home: ApprovedHubShell(hub: cfg, style: style, services: s, lang: 'tr'),
         ),
       )));
