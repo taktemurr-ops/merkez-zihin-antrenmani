@@ -52,6 +52,11 @@ Future<void> _shot(WidgetTester tester, String name) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
   }
+  // Büyük çizimlerin çözülmesi için gerçek zamanlı bekleme (yalnız karşılaştırma dalı).
+  for (var i = 0; i < 3; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+    await tester.pump(const Duration(milliseconds: 100));
+  }
   await tester.runAsync(() async {
     final b = _key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final img = await b.toImage(pixelRatio: 2);
