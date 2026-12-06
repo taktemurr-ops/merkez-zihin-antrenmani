@@ -52,7 +52,8 @@ Future<void> _shot(WidgetTester tester, String name) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
   }
-  // Büyük çizimlerin çözülmesi için gerçek zamanlı bekleme (yalnız karşılaştırma dalı).
+  // Büyük çizimlerin (WebP/PNG) çözülmesi gerçek zaman ister: sahte saatte
+  // beklemek yetmez, görseller boş çıkar.
   for (var i = 0; i < 3; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
     await tester.pump(const Duration(milliseconds: 100));
@@ -67,10 +68,39 @@ Future<void> _shot(WidgetTester tester, String name) async {
   });
 }
 
+/// pubspec.yaml'deki paketli yazı tiplerini (ör. RdFira, RdTitle başlık yazı
+/// tipi) yükler; yüklenmezse testte başlıklar kutu olarak çizilir.
+Future<void> _loadPubspecFonts() async {
+  final lines = File('pubspec.yaml').readAsLinesSync();
+  String? family;
+  final files = <String, List<String>>{};
+  for (final l in lines) {
+    final f = RegExp(r'^\s*-\s*family:\s*(\S+)').firstMatch(l);
+    if (f != null) {
+      family = f.group(1);
+      continue;
+    }
+    final a = RegExp(r'^\s*-\s*asset:\s*(\S+\.(?:ttf|otf))').firstMatch(l);
+    if (a != null && family != null) (files[family] ??= []).add(a.group(1)!);
+  }
+  for (final e in files.entries) {
+    final loader = FontLoader(e.key);
+    var n = 0;
+    for (final path in e.value) {
+      final f = File(path);
+      if (!f.existsSync()) continue;
+      loader.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+      n++;
+    }
+    if (n > 0) await loader.load();
+  }
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await loadRealFonts();
+    await _loadPubspecFonts();
     for (final ch in ['xyz.luan/audioplayers', 'xyz.luan/audioplayers.global']) {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(MethodChannel(ch), (call) async => null);
