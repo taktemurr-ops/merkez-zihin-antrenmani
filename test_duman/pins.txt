@@ -1,0 +1,2 @@
+PINS=studio_core=027967a
+ONLY=
