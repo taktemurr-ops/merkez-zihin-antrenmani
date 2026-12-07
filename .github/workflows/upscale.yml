@@ -1,0 +1,32 @@
+name: Görsel netleştirme
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign
+      - name: Kurulum
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q spandrel pillow numpy
+          curl -sSL -o /tmp/x4a.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
+          curl -sSL -o /tmp/hi_res.py https://raw.githubusercontent.com/taktemurr-ops/studio-core/redesign/tool/hi_res.py
+      - name: Netleştir
+        env:
+          MODEL: /tmp/x4a.pth
+          THREADS: "4"
+        run: python3 /tmp/hi_res.py assets/rd
+      - name: Kaydet
+        run: |
+          git config user.name taktemurr-ops
+          git config user.email 245958921+taktemurr-ops@users.noreply.github.com
+          git add assets/rd/3.0x
+          git commit -m "Görseller: netleştirilmiş 3.0x sürümler [skip ci]" || exit 0
+          git pull --rebase origin redesign
+          git push origin HEAD:redesign
