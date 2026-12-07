@@ -1,6 +1,9 @@
 name: Görsel netleştirme
 on:
   workflow_dispatch:
+  push:
+    branches: [redesign]
+    paths: ['.github/workflows/upscale.yml']
 permissions:
   contents: write
 jobs:
