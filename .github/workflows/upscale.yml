@@ -14,9 +14,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: redesign
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Kurulum
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q spandrel pillow numpy
           curl -sSL -o /tmp/x4a.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
           curl -sSL -o /tmp/hi_res.py https://raw.githubusercontent.com/taktemurr-ops/studio-core/redesign/tool/hi_res.py
