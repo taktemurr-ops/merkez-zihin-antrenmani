@@ -13,7 +13,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: b090d151e53e9af792eed8614c14f7f4408b7cdf
+      ref: 6b19c45c50e7ff7a8f2669fc98cabc1f0291035b
   # Merkezdeki oyunlar (her biri kendi deposunda)
   oyun_gunluk_beyin_egzersizi_programi:
     git:
@@ -104,7 +104,7 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: b090d151e53e9af792eed8614c14f7f4408b7cdf
+      ref: 6b19c45c50e7ff7a8f2669fc98cabc1f0291035b
   zihin_motoru:
     git:
       url: https://github.com/taktemurr-ops/zihin-motoru
