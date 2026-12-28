@@ -4,6 +4,9 @@ analyzer:
   exclude:
     - build/**
     - "**/*.g.dart"
+    # Test düzenekleri (oyun duman testi, pilot ekran görüntüleri) uygulama koduna girmez.
+    - test_duman/**
+    - integration_test/pilot_shots_test.dart
 
 linter:
   rules:
