@@ -1,2 +1,2 @@
-PINS=studio_core=d1d0945
+PINS=studio_core=7d0399d
 ONLY=
