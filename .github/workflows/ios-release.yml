@@ -113,7 +113,7 @@ jobs:
           if [ -n "$SC" ] && [ -f "$SC/tool/social_platforms.py" ]; then FIREBASE_PROJECT_ID="${{ secrets.FIREBASE_PROJECT_ID }}" FIREBASE_IOS_APP_ID="${{ secrets.FIREBASE_IOS_APP_ID }}" python3 "$SC/tool/social_platforms.py" .; fi
           grep -q "PRODUCT_BUNDLE_IDENTIFIER = com.gamestudio100.merkezZihinAntrenmani;" ios/Runner.xcodeproj/project.pbxproj \
             || { echo "::error::iOS paket kimliği beklenen com.gamestudio100.merkezZihinAntrenmani değil"; grep -n "PRODUCT_BUNDLE_IDENTIFIER" ios/Runner.xcodeproj/project.pbxproj; exit 1; }
-      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: "3.3"
       - run: gem install fastlane xcodeproj -N
