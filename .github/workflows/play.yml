@@ -249,7 +249,7 @@ jobs:
         with:
           name: ${{ env.HUB }}-symbols-${{ env.VERSION_CODE }}
           path: meta
-      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: "3.3"
       - run: gem install fastlane -N
